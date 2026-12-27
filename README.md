@@ -117,6 +117,8 @@ Contoh hasil pada data demo di screenshot: 9 aktivitas daun, total durasi 26 har
 - Menampilkan hierarki WBS (induk dan subaktivitas), milestone, panah ketergantungan beserta jenis dan lag, warna status (Normal, Kritis, Selesai, Berjalan, Terlambat), progress di dalam batang, tooltip berisi detail, dan detail saat batang diklik.
 - Dapat digulir horizontal bila jadwal panjang.
 
+![Gantt Chart skala mingguan](dokumentasi/11-gantt-chart.png)
+
 ## Network Diagram
 
 - Diagram **Activity on Node (AON)** dalam SVG.
