@@ -1,0 +1,27 @@
+# Dependensi dan hasil instalasi
+node_modules/
+
+# Database lokal (dibuat otomatis saat aplikasi pertama kali dijalankan)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.bak
+
+# File rahasia
+.env
+.env.*
+*.pem
+*.key
+
+# Log dan berkas sementara
+*.log
+*.tmp
+*.tmp.js
+server-*.log
+
+# Alat pengembangan lokal dan arsip
+.freebuff/
+*.zip
+.remote-tmp/
