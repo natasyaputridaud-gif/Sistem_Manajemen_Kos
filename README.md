@@ -268,7 +268,7 @@ Akun berikut adalah akun contoh bawaan aplikasi untuk mencoba fitur:
 | Pemilik | `admin` | `admin123` |
 | Penghuni | `budi` | `budi123` |
 
-Data contoh bawaan: 4 kamar (A1 dan A2 tipe Standar Rp900.000; B1 dan B2 tipe AC Rp1.400.000), penghuni Budi Santoso di kamar A1, dan Wina di kamar B1. **Ganti password akun demo sebelum dipakai di lingkungan nyata.**
+Data contoh bawaan: 4 kamar (A1 dan A2 tipe Standar Rp900.000; B1 dan B2 tipe AC Rp1.400.000) serta 1 penghuni, Budi Santoso, di kamar A1. Database proyek dimulai dalam keadaan kosong (belum ada proyek). **Ganti password akun demo sebelum dipakai di lingkungan nyata.**
 
 ## Pengujian
 
