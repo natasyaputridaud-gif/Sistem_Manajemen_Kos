@@ -1,7 +1,7 @@
 # Log Percakapan — Pembuatan "Sistem Manajemen Kos"
 
 > Transkrip ringkas sesi pemrograman: dari kerangka proyek sampai upload ke GitHub.
-> Tanggal sesi: 9 Oktober 2026 · Lokasi proyek: `C:/xampp/htdocs/sistem-manajemen-kos`
+> Tanggal sesi: 9 Oktober 2026 dan 28 Desember 2026 · Lokasi proyek: `C:/xampp/htdocs/sistem-manajemen-kos`
 
 ---
 
@@ -178,3 +178,41 @@ Permintaan: kembangkan aplikasi menjadi SIMKOS dengan modul manajemen proyek (WB
 - Tanpa dependensi baru; Node.js + Express + `node:sqlite` tetap dipakai.
 - Data asli (`admin`, `budi`, `wina`, 4 kamar, 2 penghuni, 2 sesi) dipertahankan; database uji dipulihkan dari backup setelah pengujian.
 - Hari libur yang dipakai adalah daftar tanggal tetap nasional 2025–2030; libur keagamaan yang berubah tiap tahun belum dimasukkan.
+
+---
+
+## 10. Upload SIMKOS ke GitHub (28 Desember 2026)
+
+Permintaan (user): unggah proyek SIMKOS ke `https://github.com/natasyaputridaud-gif/Sistem_Manajemen_Kos.git` dengan README lengkap (15 poin) dan screenshot asli, commit `feat: pengembangan Sistem Informasi Manajemen Kos (SIMKOS)`, push tanpa force, lalu verifikasi.
+
+### Yang dikerjakan
+
+- Memeriksa repo tujuan: branch `main` kosong (semua file terhapus lewat commit `0ae602c Delete server.js`).
+- Mengambil 16 screenshot asli lewat Chrome headless dengan data demo sementara (proyek `PRJ-001`), lalu memulihkan database dari cadangan. File disimpan di `dokumentasi/`: `01-login.png` … `16-kamar-saya.png`.
+- Menulis ulang `README.md` (15 poin: nama/deskripsi, teknologi, fitur kos, fitur proyek, WBS, milestone/sumber daya, FS/SS/FF/SF, CPM, Gantt, Network, auth/hak akses, struktur folder, instalasi, menjalankan, akun demo) dan memasang 16 screenshot.
+- Memperbarui `.gitignore` (`node_modules/`, `data/`, `*.db*`, `*.bak`, `.env*`, `*.pem`, `*.key`, `*.log`, `*.tmp`, `.freebuff/`, `*.zip`, `.remote-tmp/`).
+- Menjalankan ulang uji: `npm run test:cpm` 13/13, `node test/simkos.js` 123/123, `node test/smoke.js` 54/54.
+- Commit `d49c225` di atas `0ae602c` (45 file: 29 kode/dokumen + 16 PNG), lalu push biasa (bukan force). Riwayat lama lokal (`e2f7be4`) disimpan di tag lokal `arsip-sebelum-simkos`, tidak diunggah.
+- Commit `0fee9d8` (`docs: sesuaikan data contoh bawaan di README`) untuk mengoreksi data contoh: database bawaan hanya berisi 1 penghuni (Budi) dan 0 proyek.
+- Verifikasi GitHub: `git ls-remote origin main` sesuai, API tree 45 blob, 16 PNG di `dokumentasi/`, tanpa file terlarang, raw screenshot 200.
+- Verifikasi klon baru: `git clone` → `npm ci` → `PORT=3105 npm start` → `/login`, `/admin`, `/admin/kamar`, `/admin/penghuni`, `/admin/proyek` semua 200; `data/app.db` dibuat otomatis.
+- Membersihkan berkas sementara (`.unggah-tmp`, `.verifikasi-klon`, `.remote-tmp`, skrip screenshot, log server, cadangan DB). Database lokal utuh: 3 users, 4 rooms, 2 tenants, 2 sessions, 0 projects. Working tree bersih, `main` = `origin/main`.
+
+---
+
+## 11. Gambar Gantt Chart di README (28 Desember 2026)
+
+Permintaan (user): "gambar bagan gantt chart tambahkan juga".
+
+- Menambahkan `![Gantt Chart skala mingguan](dokumentasi/11-gantt-chart.png)` di bagian **## Gantt Chart** pada `README.md` (sebelumnya gambar hanya ada di bagian Screenshot Aplikasi).
+- Commit `9adc0e3` (`docs: tambahkan gambar Gantt Chart di bagian Gantt Chart`) dan push ke `main`.
+- Verifikasi: `git ls-remote origin main` = `9adc0e3…`; raw README dari GitHub memuat referensi gambar di baris 120 dan 184.
+
+---
+
+## 12. Penyimpanan riwayat percakapan (28 Desember 2026)
+
+Permintaan (user): "sekarang simpan semua percakapan ini, dan buatkan satu file yang menyimpan riwayat chat ini".
+
+- Seluruh permintaan dan hasil kerja sesi 28 Desember 2026 (upload SIMKOS, gambar Gantt Chart, dan permintaan ini) dicatat di file ini, `LOG_PERCAKAPAN.md`.
+- Bagian 1–8 adalah sesi 9 Oktober 2026 (pembuatan aplikasi dasar), bagian 9 adalah pengembangan modul proyek SIMKOS, bagian 10–12 adalah sesi 28 Desember 2026.
